@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://support.example.com",
+  "articles": {
+    "TEAM:how-to-invite-a-team-member": "3001",
+    "TEAM:how-to-set-roles-and-permissions": "3002"
+  },
+  "categories": {
+    "TEAM": "1001"
+  }
+}

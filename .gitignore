@@ -1,0 +1,17 @@
+# Real help center ids and links stay local
+link-map.json
+
+# Browser profiles, cookies, secrets
+*profile*/
+*cookies*.json
+.env
+*.pem
+
+# Working files
+*.bak
+*.log
+screenshots/_spec-*.json
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

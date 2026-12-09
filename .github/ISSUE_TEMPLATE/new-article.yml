@@ -1,0 +1,49 @@
+name: New or rewritten article
+description: Request a help center article. It goes through the pipeline in WORKFLOW.md.
+title: "Article: "
+labels: [article]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Article title (Title Case)
+      placeholder: How to Invite a Team Member
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Folder slug
+      placeholder: how-to-invite-a-team-member
+    validations:
+      required: true
+  - type: input
+    id: placement
+    attributes:
+      label: Help center category and folder
+  - type: input
+    id: example
+    attributes:
+      label: Example business (not used by another article)
+  - type: textarea
+    id: replaces
+    attributes:
+      label: Articles it replaces (titles, not ids)
+  - type: textarea
+    id: scope
+    attributes:
+      label: What it covers
+      description: Task sections, sub-cases, questions users ask.
+  - type: checkboxes
+    id: steps
+    attributes:
+      label: Pipeline
+      options:
+        - label: 1. Plan agreed
+        - label: 2. Screens captured (guarded session, clean-up on)
+        - label: 3. Step GIFs built
+        - label: 4. Article written in the house format
+        - label: 5. Check passes
+        - label: 6. Help desk draft saved and reviewed
+        - label: 7. Published, replaced articles unpublished
+        - label: 8. Link audit clean

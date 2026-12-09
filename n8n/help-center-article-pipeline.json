@@ -1,0 +1,1322 @@
+{
+    "name":  "Help Center Article Pipeline (Human-Approved)",
+    "nodes":  [
+                  {
+                      "id":  "0492dba7-b351-456a-8ccf-22a57a9adc60",
+                      "name":  "Article Request Form",
+                      "type":  "n8n-nodes-base.formTrigger",
+                      "typeVersion":  2.6,
+                      "position":  [
+                                       0,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "formTitle":  "New help center article",
+                                         "formDescription":  "Request a new or rewritten help center article. The pipeline captures screenshots, builds the step GIFs, drafts the article in the house format and sends it for review.",
+                                         "formFields":  {
+                                                            "values":  [
+                                                                           {
+                                                                               "fieldLabel":  "Article title",
+                                                                               "fieldName":  "title",
+                                                                               "fieldType":  "text",
+                                                                               "placeholder":  "How to Invite a Team Member",
+                                                                               "requiredField":  true
+                                                                           },
+                                                                           {
+                                                                               "fieldLabel":  "Product module",
+                                                                               "fieldName":  "module",
+                                                                               "fieldType":  "text",
+                                                                               "placeholder":  "Team settings",
+                                                                               "requiredField":  true
+                                                                           },
+                                                                           {
+                                                                               "fieldLabel":  "Help center folder id",
+                                                                               "fieldName":  "folderId",
+                                                                               "fieldType":  "text",
+                                                                               "requiredField":  true
+                                                                           },
+                                                                           {
+                                                                               "fieldLabel":  "Example business (from the customer list, not used by another article)",
+                                                                               "fieldName":  "exampleBusiness",
+                                                                               "fieldType":  "text",
+                                                                               "requiredField":  true
+                                                                           },
+                                                                           {
+                                                                               "fieldLabel":  "What the article covers",
+                                                                               "fieldName":  "scope",
+                                                                               "fieldType":  "textarea",
+                                                                               "placeholder":  "Task sections, sub-cases, questions users ask"
+                                                                           },
+                                                                           {
+                                                                               "fieldLabel":  "Article ids it replaces (comma-separated)",
+                                                                               "fieldName":  "replaces",
+                                                                               "fieldType":  "text"
+                                                                           }
+                                                                       ]
+                                                        },
+                                         "responseMode":  "onReceived",
+                                         "options":  {
+                                                         "appendAttribution":  false,
+                                                         "buttonLabel":  "Start the pipeline",
+                                                         "respondWithOptions":  {
+                                                                                    "values":  {
+                                                                                                   "respondWith":  "text",
+                                                                                                   "formSubmittedText":  "The article request is in the pipeline. You will find the draft in the review queue."
+                                                                                               }
+                                                                                }
+                                                     }
+                                     },
+                      "webhookId":  "99c21c1c-5d3d-4d57-bb23-c162b0cd6087"
+                  },
+                  {
+                      "id":  "76d37a53-be59-45c4-9e4c-9fde806aa706",
+                      "name":  "Log Raw Request",
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       240,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "resource":  "sheet",
+                                         "operation":  "append",
+                                         "authentication":  "oAuth2",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "mode":  "list",
+                                                            "value":  "",
+                                                            "cachedResultName":  "Help Center Article Tracker"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "mode":  "name",
+                                                           "value":  "Requests"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "autoMapInputData",
+                                                         "value":  {
+
+                                                                   },
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "title",
+                                                                            "displayName":  "title",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "module",
+                                                                            "displayName":  "module",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "folderId",
+                                                                            "displayName":  "folderId",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "exampleBusiness",
+                                                                            "displayName":  "exampleBusiness",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "scope",
+                                                                            "displayName":  "scope",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "replaces",
+                                                                            "displayName":  "replaces",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "submittedAt",
+                                                                            "displayName":  "submittedAt",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        }
+                                                                    ]
+                                                     },
+                                         "options":  {
+                                                         "handlingExtraData":  "insertInNewColumn"
+                                                     }
+                                     },
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "name":  "Google Sheets account"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "id":  "10ac7791-2a6c-4f65-be78-abae9a58ea2a",
+                      "name":  "Pipeline Settings",
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       480,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "mode":  "manual",
+                                         "includeOtherFields":  false,
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "helpdesk-base",
+                                                                                     "name":  "helpdeskBaseUrl",
+                                                                                     "value":  "https://your-helpdesk.freshdesk.com",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "capture-runner",
+                                                                                     "name":  "captureRunnerUrl",
+                                                                                     "value":  "https://your-capture-runner.example.com/capture",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "public-base",
+                                                                                     "name":  "publicArticleBaseUrl",
+                                                                                     "value":  "https://support.example.com/support/solutions/articles/",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         }
+                                     }
+                  },
+                  {
+                      "id":  "077fb75f-5248-4357-839c-a3007d2b3e54",
+                      "name":  "Normalize Request",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       720,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "language":  "javaScript",
+                                         "jsCode":  "const f = $(\u0027Article Request Form\u0027).first().json;\nconst s = $(\u0027Pipeline Settings\u0027).first().json;\nconst small = [\u0027a\u0027,\u0027an\u0027,\u0027the\u0027,\u0027and\u0027,\u0027or\u0027,\u0027but\u0027,\u0027nor\u0027,\u0027to\u0027,\u0027in\u0027,\u0027on\u0027,\u0027of\u0027,\u0027for\u0027,\u0027with\u0027,\u0027at\u0027,\u0027by\u0027,\u0027from\u0027,\u0027as\u0027,\u0027vs\u0027,\u0027via\u0027,\u0027into\u0027,\u0027per\u0027];\nconst words = String(f.title || \u0027\u0027).trim().split(/\\s+/);\nconst title = words.map(function (w, i) {\n  const l = w.toLowerCase();\n  if (i \u003e 0 \u0026\u0026 small.indexOf(l) \u003e= 0) return l;\n  return w.charAt(0).toUpperCase() + w.slice(1);\n}).join(\u0027 \u0027);\nconst slug = title.toLowerCase().replace(/[^a-z0-9]+/g, \u0027-\u0027).replace(/^-|-$/g, \u0027\u0027);\nconst replaces = String(f.replaces || \u0027\u0027).split(\u0027,\u0027).map(function (x) { return x.trim(); }).filter(Boolean);\nreturn [{ json: {\n  title: title,\n  slug: slug,\n  module: f.module,\n  folderId: String(f.folderId || \u0027\u0027).trim(),\n  exampleBusiness: f.exampleBusiness,\n  scope: f.scope || \u0027\u0027,\n  replaces: replaces,\n  helpdeskBaseUrl: s.helpdeskBaseUrl,\n  captureRunnerUrl: s.captureRunnerUrl,\n  publicArticleBaseUrl: s.publicArticleBaseUrl\n} }];"
+                                     }
+                  },
+                  {
+                      "id":  "99dd870c-9d8a-4332-a96e-d680bb604d95",
+                      "name":  "Run Capture Toolkit",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       1000,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "={{ $json.captureRunnerUrl }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpTemplatedCustomAuth",
+                                         "sendBody":  true,
+                                         "contentType":  "json",
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ JSON.stringify({ slug: $json.slug, title: $json.title, module: $json.module, exampleBusiness: $json.exampleBusiness }) }}",
+                                         "options":  {
+                                                         "timeout":  1800000
+                                                     }
+                                     }
+                  },
+                  {
+                      "id":  "413dcd5c-dbac-470b-850e-4f721f49d7c5",
+                      "name":  "Draft Article in House Format",
+                      "type":  "@n8n/n8n-nodes-langchain.chainLlm",
+                      "typeVersion":  1.9,
+                      "position":  [
+                                       1280,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "=Write a help center article as an HTML body for the help desk editor.\n\nTitle: {{ $(\u0027Normalize Request\u0027).first().json.title }}\nProduct module: {{ $(\u0027Normalize Request\u0027).first().json.module }}\nExample business to use throughout: {{ $(\u0027Normalize Request\u0027).first().json.exampleBusiness }}\nWhat it covers: {{ $(\u0027Normalize Request\u0027).first().json.scope }}\n\nStep GIFs captured for this article. Use each one once, in its section, as \u003cimg src=\u0027hostedUrl\u0027 alt=\u0027alt\u0027\u003e:\n{{ JSON.stringify($json.gifs) }}\n\nHouse format, in this order:\n1. A one-line summary paragraph.\n2. \u003cp class=\u0027fd-toc\u0027\u003e\u003cstrong\u003eIn this article\u003c/strong\u003e\u003c/p\u003e and a \u003cul\u003e of anchor links to every H2.\n3. \u003ch2 id=\u0027before-you-start\u0027\u003eBefore you start\u003c/h2\u003e: Who can do this, What you need, Where to find it, then \u003cblockquote\u003e\u003cstrong\u003eExample:\u003c/strong\u003e a short scenario with the example business, named people and $ prices that the rest of the article reuses\u003c/blockquote\u003e.\n4. Numbered H2 task sections (\u00271. Open the page\u0027) with ordered steps, UI labels in \u003cstrong\u003e, and the section GIF.\n5. H3 sub-cases (\u0027If the invite email bounces: ...\u0027).\n6. Field tables with the columns What to enter / What it does.\n7. \u003ch2 id=\u0027faq\u0027\u003eCommon questions\u003c/h2\u003e with each question as an H3.\n8. \u003ch2 id=\u0027troubleshooting\u0027\u003eTroubleshooting\u003c/h2\u003e as a table: Problem / Likely cause / What to do.\n9. \u003ch2 id=\u0027next-steps\u0027\u003eNext steps\u003c/h2\u003e with links to related articles.\n\nRules: plain second person. Call example people by name, never he or she. Prices in $. Every H2 has an id that the table of contents links to. Return only the HTML body, with no markdown fences.",
+                                         "batching":  {
+
+                                                      }
+                                     }
+                  },
+                  {
+                      "id":  "0590fbc1-281c-4b5d-b4f8-593585e184f2",
+                      "name":  "Article Writer Model",
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1280,
+                                       520
+                                   ],
+                      "parameters":  {
+                                         "model":  "openai/gpt-4.1-mini",
+                                         "options":  {
+                                                         "temperature":  0.3
+                                                     }
+                                     },
+                      "credentials":  {
+                                          "openRouterApi":  {
+                                                                "name":  "OpenRouter account"
+                                                            }
+                                      }
+                  },
+                  {
+                      "id":  "22055145-ed43-41d0-b7ae-1df6e1c8f28d",
+                      "name":  "House-Format Check",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1560,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "language":  "javaScript",
+                                         "jsCode":  "const req = $(\u0027Normalize Request\u0027).first().json;\nconst html = String($input.first().json.text || \u0027\u0027).trim().replace(/^\\u0060{3}(?:html)?\\s*|\\s*\\u0060{3}$/g, \u0027\u0027);\nconst errors = [];\nconst warnings = [];\nconst sections = [\n  [\u0027In this article\u0027, /class=[\"\u0027]fd-toc[\"\u0027]/],\n  [\u0027Before you start\u0027, /\u003e\\s*Before you start\\s*\u003c/],\n  [\u0027Common questions\u0027, /\u003e\\s*Common questions\\s*\u003c/],\n  [\u0027Troubleshooting\u0027, /\u003e\\s*Troubleshooting\\s*\u003c/],\n  [\u0027Next steps\u0027, /\u003e\\s*Next steps\\s*\u003c/]\n];\nsections.forEach(function (s) { if (!s[1].test(html)) errors.push(\u0027missing section: \u0027 + s[0]); });\nif (!/\u003cblockquote[\\s\\S]*?Example:/.test(html)) warnings.push(\u0027no Example blockquote\u0027);\n(html.match(/\u003cimg\\b[^\u003e]*\u003e/g) || []).forEach(function (tag) {\n  const alt = (tag.match(/alt=[\"\u0027]([^\"\u0027]*)[\"\u0027]/) || [])[1] || \u0027\u0027;\n  if (!alt.trim()) errors.push(\u0027image without alt text\u0027);\n});\nconst ids = {};\n(html.match(/\\sid=[\"\u0027][^\"\u0027]+[\"\u0027]/g) || []).forEach(function (m) { ids[m.slice(5, -1)] = 1; });\n(html.match(/href=[\"\u0027]#[^\"\u0027]*[\"\u0027]/g) || []).forEach(function (m) {\n  const a = m.slice(7, -1);\n  if (/^TODO/.test(a)) errors.push(\u0027placeholder link: #\u0027 + a);\n  else if (a \u0026\u0026 !ids[a]) errors.push(\u0027link to a missing anchor: #\u0027 + a);\n});\nconst text = html.replace(/\u003c[^\u003e]+\u003e/g, \u0027 \u0027);\nif (/\\b(he|she|him|his|hers)\\b/i.test(text)) warnings.push(\u0027gendered pronoun: call example people by name\u0027);\nif (/(\\u00A3|\\u20AC)/.test(text)) warnings.push(\u0027non-dollar price\u0027);\nconst firstP = (html.match(/\u003cp[^\u003e]*\u003e([\\s\\S]*?)\u003c\\/p\u003e/) || [])[1] || \u0027\u0027;\nconst metaDescription = firstP.replace(/\u003c[^\u003e]+\u003e/g, \u0027\u0027).trim().slice(0, 155);\nreturn [{ json: {\n  title: req.title,\n  slug: req.slug,\n  folderId: req.folderId,\n  bodyHtml: html,\n  metaDescription: metaDescription,\n  errors: errors,\n  warnings: warnings,\n  passed: errors.length === 0,\n  checkSummary: errors.length + \u0027 error(s), \u0027 + warnings.length + \u0027 warning(s)\u0027 + (errors.length ? \u0027: \u0027 + errors.join(\u0027; \u0027) : \u0027\u0027)\n} }];"
+                                     }
+                  },
+                  {
+                      "id":  "12972341-510c-454c-aae9-30d05b151e7e",
+                      "name":  "Passes House Format?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       1800,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict"
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "leftValue":  "={{ $json.passed }}",
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        }
+                                     }
+                  },
+                  {
+                      "id":  "1a43e7ea-2db0-4959-a7e9-b7af36954321",
+                      "name":  "Create Help Desk Draft",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       2040,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "={{ $(\u0027Normalize Request\u0027).first().json.helpdeskBaseUrl }}/api/v2/solutions/folders/{{ $json.folderId }}/articles",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpBasicAuth",
+                                         "sendBody":  true,
+                                         "contentType":  "json",
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{ JSON.stringify({ title: $json.title, description: $json.bodyHtml, status: 1, seo_data: { meta_title: $json.title, meta_description: $json.metaDescription } }) }}",
+                                         "options":  {
+
+                                                     }
+                                     }
+                  },
+                  {
+                      "id":  "65c67aec-53a3-4bfd-8f4c-6ec6c1c3f6b2",
+                      "name":  "Add to Review Queue",
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       2280,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "resource":  "sheet",
+                                         "operation":  "append",
+                                         "authentication":  "oAuth2",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "mode":  "list",
+                                                            "value":  "",
+                                                            "cachedResultName":  "Help Center Article Tracker"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "mode":  "name",
+                                                           "value":  "Tracker"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "title":  "={{ $json.title }}",
+                                                                       "status":  "Waiting for review",
+                                                                       "articleId":  "={{ $json.id }}",
+                                                                       "draftLink":  "={{ $(\u0027Normalize Request\u0027).first().json.helpdeskBaseUrl }}/a/solutions/articles/{{ $json.id }}",
+                                                                       "approvalForm":  "={{ $execution.resumeFormUrl }}",
+                                                                       "details":  "={{ $(\u0027House-Format Check\u0027).first().json.checkSummary }}",
+                                                                       "updatedAt":  "={{ $now.toISO() }}"
+                                                                   },
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "title",
+                                                                            "displayName":  "title",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "articleId",
+                                                                            "displayName":  "articleId",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "draftLink",
+                                                                            "displayName":  "draftLink",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "approvalForm",
+                                                                            "displayName":  "approvalForm",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "details",
+                                                                            "displayName":  "details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "updatedAt",
+                                                                            "displayName":  "updatedAt",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        }
+                                                                    ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "name":  "Google Sheets account"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "id":  "d2a8f901-b8f7-43cf-89c6-96f323fd5bcc",
+                      "name":  "Wait for Editor Approval",
+                      "type":  "n8n-nodes-base.wait",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       2520,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "resume":  "form",
+                                         "formTitle":  "Review the help center draft",
+                                         "formDescription":  "Open the draft link from the review queue, check the text, GIFs and links, then approve or ask for changes. Approving publishes the article and retires the articles it replaces.",
+                                         "formFields":  {
+                                                            "values":  [
+                                                                           {
+                                                                               "fieldLabel":  "Decision",
+                                                                               "fieldType":  "dropdown",
+                                                                               "fieldOptions":  {
+                                                                                                    "values":  [
+                                                                                                                   {
+                                                                                                                       "option":  "Approve and publish"
+                                                                                                                   },
+                                                                                                                   {
+                                                                                                                       "option":  "Request changes"
+                                                                                                                   }
+                                                                                                               ]
+                                                                                                },
+                                                                               "requiredField":  true
+                                                                           },
+                                                                           {
+                                                                               "fieldLabel":  "Notes",
+                                                                               "fieldType":  "textarea"
+                                                                           }
+                                                                       ]
+                                                        },
+                                         "responseMode":  "onReceived"
+                                     },
+                      "webhookId":  "752962ff-7a6e-4558-a0de-46754240c2ef"
+                  },
+                  {
+                      "id":  "db51465c-31b8-4823-a17c-e3778d7cbff1",
+                      "name":  "Approved?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       2760,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict"
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "leftValue":  "={{ $json.Decision }}",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals"
+                                                                                                },
+                                                                                   "rightValue":  "Approve and publish"
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        }
+                                     }
+                  },
+                  {
+                      "id":  "65185643-df48-47f4-a1a4-5daf78d98c94",
+                      "name":  "Publish Article",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       3000,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "method":  "PUT",
+                                         "url":  "={{ $(\u0027Normalize Request\u0027).first().json.helpdeskBaseUrl }}/api/v2/solutions/articles/{{ $(\u0027Create Help Desk Draft\u0027).first().json.id }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpBasicAuth",
+                                         "sendBody":  true,
+                                         "contentType":  "json",
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "{ \"status\": 2 }",
+                                         "options":  {
+
+                                                     }
+                                     }
+                  },
+                  {
+                      "id":  "4fdf37a3-fbf6-4a00-8a29-bf1d79116ff2",
+                      "name":  "Replaces Older Articles?",
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       3240,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose"
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "leftValue":  "={{ $(\u0027Normalize Request\u0027).first().json.replaces }}",
+                                                                                   "operator":  {
+                                                                                                    "type":  "array",
+                                                                                                    "operation":  "notEmpty",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        }
+                                     }
+                  },
+                  {
+                      "id":  "fdf719f0-db19-40a1-8908-457f8a725a00",
+                      "name":  "List Replaced Articles",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       3480,
+                                       160
+                                   ],
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "language":  "javaScript",
+                                         "jsCode":  "const ids = $(\u0027Normalize Request\u0027).first().json.replaces || [];\nreturn ids.map(function (id) { return { json: { oldArticleId: id } }; });"
+                                     }
+                  },
+                  {
+                      "id":  "dde2ae26-3c53-4643-a316-0ce7d13b2b88",
+                      "name":  "Unpublish Replaced Article",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       3720,
+                                       160
+                                   ],
+                      "parameters":  {
+                                         "method":  "PUT",
+                                         "url":  "={{ $(\u0027Normalize Request\u0027).first().json.helpdeskBaseUrl }}/api/v2/solutions/articles/{{ $json.oldArticleId }}",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpBasicAuth",
+                                         "sendBody":  true,
+                                         "contentType":  "json",
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "{ \"status\": 1 }",
+                                         "options":  {
+
+                                                     }
+                                     }
+                  },
+                  {
+                      "id":  "f31c83b2-6ba9-4668-a82a-6357df5fb8c6",
+                      "name":  "Collect Unpublished",
+                      "type":  "n8n-nodes-base.aggregate",
+                      "typeVersion":  1,
+                      "position":  [
+                                       3960,
+                                       160
+                                   ],
+                      "parameters":  {
+                                         "aggregate":  "aggregateAllItemData",
+                                         "destinationFieldName":  "unpublished"
+                                     }
+                  },
+                  {
+                      "id":  "5f984453-f706-4dc1-a93b-fb40f9befc2b",
+                      "name":  "List Folder Articles",
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       4200,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "method":  "GET",
+                                         "url":  "={{ $(\u0027Normalize Request\u0027).first().json.helpdeskBaseUrl }}/api/v2/solutions/folders/{{ $(\u0027Normalize Request\u0027).first().json.folderId }}/articles",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpBasicAuth",
+                                         "sendQuery":  true,
+                                         "specifyQuery":  "keypair",
+                                         "queryParameters":  {
+                                                                 "parameters":  [
+                                                                                    {
+                                                                                        "name":  "per_page",
+                                                                                        "value":  "100"
+                                                                                    }
+                                                                                ]
+                                                             },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "executeOnce":  true
+                  },
+                  {
+                      "id":  "0fd45484-0845-4fd0-adfa-f06bda579245",
+                      "name":  "Log Changes Requested",
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       3000,
+                                       540
+                                   ],
+                      "parameters":  {
+                                         "resource":  "sheet",
+                                         "operation":  "append",
+                                         "authentication":  "oAuth2",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "mode":  "list",
+                                                            "value":  "",
+                                                            "cachedResultName":  "Help Center Article Tracker"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "mode":  "name",
+                                                           "value":  "Tracker"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "title":  "={{ $(\u0027Normalize Request\u0027).first().json.title }}",
+                                                                       "status":  "Changes requested",
+                                                                       "articleId":  "={{ $(\u0027Create Help Desk Draft\u0027).first().json.id }}",
+                                                                       "details":  "={{ $json.Notes }}",
+                                                                       "updatedAt":  "={{ $now.toISO() }}"
+                                                                   },
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "title",
+                                                                            "displayName":  "title",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "articleId",
+                                                                            "displayName":  "articleId",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "details",
+                                                                            "displayName":  "details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "updatedAt",
+                                                                            "displayName":  "updatedAt",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        }
+                                                                    ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "name":  "Google Sheets account"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "id":  "92664127-75de-4027-b24b-9d5c01404996",
+                      "name":  "Log Failed Check",
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       2040,
+                                       540
+                                   ],
+                      "parameters":  {
+                                         "resource":  "sheet",
+                                         "operation":  "append",
+                                         "authentication":  "oAuth2",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "mode":  "list",
+                                                            "value":  "",
+                                                            "cachedResultName":  "Help Center Article Tracker"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "mode":  "name",
+                                                           "value":  "Tracker"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "title":  "={{ $json.title }}",
+                                                                       "status":  "Failed house-format check",
+                                                                       "details":  "={{ $json.checkSummary }}",
+                                                                       "updatedAt":  "={{ $now.toISO() }}"
+                                                                   },
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "title",
+                                                                            "displayName":  "title",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "details",
+                                                                            "displayName":  "details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "updatedAt",
+                                                                            "displayName":  "updatedAt",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        }
+                                                                    ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "name":  "Google Sheets account"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "id":  "aecb7a5d-0e12-419a-b838-ff6e6319fde7",
+                      "name":  "Audit Links",
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       4440,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "mode":  "runOnceForAllItems",
+                                         "language":  "javaScript",
+                                         "jsCode":  "const req = $(\u0027Normalize Request\u0027).first().json;\nconst body = $(\u0027House-Format Check\u0027).first().json.bodyHtml || \u0027\u0027;\nconst status = {};\n$input.all().forEach(function (i) { status[String(i.json.id)] = i.json.status; });\nconst retired = {};\n(req.replaces || []).forEach(function (id) { retired[String(id)] = 1; });\nconst problems = [];\nconst re = /\\/solutions\\/articles\\/(\\d+)/g;\nlet m;\nwhile ((m = re.exec(body)) !== null) {\n  const id = m[1];\n  if (retired[id]) problems.push(\u0027links to retired article \u0027 + id);\n  else if (status[id] === 1) problems.push(\u0027links to a draft: \u0027 + id);\n}\nconst articleId = $(\u0027Create Help Desk Draft\u0027).first().json.id;\nreturn [{ json: {\n  title: req.title,\n  articleId: articleId,\n  publicUrl: req.publicArticleBaseUrl + articleId + \u0027-\u0027 + req.slug,\n  retiredCount: (req.replaces || []).length,\n  linkProblems: problems,\n  linkCheck: problems.length ? problems.join(\u0027; \u0027) : \u0027All links OK\u0027\n} }];"
+                                     }
+                  },
+                  {
+                      "id":  "06f87cac-533b-4c2d-bbaa-029c47b9800e",
+                      "name":  "Update Tracker",
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       4680,
+                                       300
+                                   ],
+                      "parameters":  {
+                                         "resource":  "sheet",
+                                         "operation":  "append",
+                                         "authentication":  "oAuth2",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "mode":  "list",
+                                                            "value":  "",
+                                                            "cachedResultName":  "Help Center Article Tracker"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "mode":  "name",
+                                                           "value":  "Tracker"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "title":  "={{ $json.title }}",
+                                                                       "status":  "Published",
+                                                                       "articleId":  "={{ $json.articleId }}",
+                                                                       "draftLink":  "={{ $json.publicUrl }}",
+                                                                       "details":  "=Retired {{ $json.retiredCount }} older article(s). Links: {{ $json.linkCheck }}",
+                                                                       "updatedAt":  "={{ $now.toISO() }}"
+                                                                   },
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "title",
+                                                                            "displayName":  "title",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "articleId",
+                                                                            "displayName":  "articleId",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "draftLink",
+                                                                            "displayName":  "draftLink",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "details",
+                                                                            "displayName":  "details",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "updatedAt",
+                                                                            "displayName":  "updatedAt",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  false
+                                                                        }
+                                                                    ]
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "credentials":  {
+                                          "googleSheetsOAuth2Api":  {
+                                                                        "name":  "Google Sheets account"
+                                                                    }
+                                      }
+                  },
+                  {
+                      "id":  "ffb116b5-a0bd-4bc5-a021-16b66f5f767d",
+                      "name":  "Sticky Note a669d571",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -40,
+                                       -260
+                                   ],
+                      "parameters":  {
+                                         "content":  "## Help center article pipeline\n\nTakes an article request from a form to a published, link-checked help center article.\n\n1. **Intake**: the request is logged and the title is put in Title Case\n2. **Capture \u0026 GIFs**: the local toolkit captures the product UI and builds numbered step GIFs\n3. **Draft \u0026 check**: an LLM writes the article in the house format, then a rule check gates it\n4. **Help desk draft \u0026 review**: saved as a draft, an editor approves or asks for changes\n5. **Publish \u0026 retire**: published, and the articles it replaces are unpublished\n6. **Link audit \u0026 tracker**: links checked, tracker updated\n\n**Set up:** edit *Pipeline Settings*, pick the tracker spreadsheet (sheets *Requests* and *Tracker*), add the help desk API key (basic auth: key as user, X as password) and the capture runner token.",
+                                         "color":  7,
+                                         "width":  760,
+                                         "height":  420
+                                     }
+                  },
+                  {
+                      "id":  "47360230-296a-40fd-939a-8f7acd5cb079",
+                      "name":  "Sticky Note 65f46afd",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       976,
+                                       208
+                                   ],
+                      "parameters":  {
+                                         "content":  "### Capture runner\n\nA small HTTP listener on the capture workstation that runs the toolkit:\n\n- opens the product in a guarded browser session (every write request is blocked)\n- loads display-only clean-up so screenshots show realistic example data\n- captures each step at 1902x1080 through the DevTools protocol\n- builds annotated GIFs from a per-article spec (numbered boxes, cursor, caption)\n- uploads the GIFs and returns their URLs and alt text",
+                                         "color":  5,
+                                         "width":  160,
+                                         "height":  224
+                                     }
+                  },
+                  {
+                      "id":  "56680b3a-61b8-4e8a-a26b-2b088f7ace21",
+                      "name":  "Sticky Note 5dc68784",
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "typeVersion":  1,
+                      "position":  [
+                                       2496,
+                                       208
+                                   ],
+                      "parameters":  {
+                                         "content":  "### Human approval\n\nThe review queue row holds the draft link and the approval form link. Nothing is published until an editor approves.",
+                                         "color":  3,
+                                         "width":  160,
+                                         "height":  224
+                                     }
+                  }
+              ],
+    "connections":  {
+                        "Article Request Form":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Log Raw Request",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Log Raw Request":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Pipeline Settings",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Pipeline Settings":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Normalize Request",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Normalize Request":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Run Capture Toolkit",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Run Capture Toolkit":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Draft Article in House Format",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Draft Article in House Format":  {
+                                                              "main":  [
+                                                                           [
+                                                                               {
+                                                                                   "node":  "House-Format Check",
+                                                                                   "type":  "main",
+                                                                                   "index":  0
+                                                                               }
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "Article Writer Model":  {
+                                                     "ai_languageModel":  [
+                                                                              [
+                                                                                  {
+                                                                                      "node":  "Draft Article in House Format",
+                                                                                      "type":  "ai_languageModel",
+                                                                                      "index":  0
+                                                                                  }
+                                                                              ]
+                                                                          ]
+                                                 },
+                        "House-Format Check":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Passes House Format?",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Passes House Format?":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Create Help Desk Draft",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ],
+                                                                  [
+                                                                      {
+                                                                          "node":  "Log Failed Check",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Create Help Desk Draft":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Add to Review Queue",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Add to Review Queue":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Wait for Editor Approval",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Wait for Editor Approval":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "Approved?",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "Approved?":  {
+                                          "main":  [
+                                                       [
+                                                           {
+                                                               "node":  "Publish Article",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ],
+                                                       [
+                                                           {
+                                                               "node":  "Log Changes Requested",
+                                                               "type":  "main",
+                                                               "index":  0
+                                                           }
+                                                       ]
+                                                   ]
+                                      },
+                        "Publish Article":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Replaces Older Articles?",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Replaces Older Articles?":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "List Replaced Articles",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ],
+                                                                      [
+                                                                          {
+                                                                              "node":  "List Folder Articles",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "List Replaced Articles":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Unpublish Replaced Article",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Unpublish Replaced Article":  {
+                                                           "main":  [
+                                                                        [
+                                                                            {
+                                                                                "node":  "Collect Unpublished",
+                                                                                "type":  "main",
+                                                                                "index":  0
+                                                                            }
+                                                                        ]
+                                                                    ]
+                                                       },
+                        "Collect Unpublished":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "List Folder Articles",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "List Folder Articles":  {
+                                                     "main":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "Audit Links",
+                                                                          "type":  "main",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                                 },
+                        "Audit Links":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "Update Tracker",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1"
+                 },
+    "nodeGroups":  [
+                       {
+                           "id":  "b9a882fe-66c5-472f-bba9-27e3ef9e1723",
+                           "name":  "Intake",
+                           "nodeNames":  [
+                                             "Log Raw Request",
+                                             "Pipeline Settings",
+                                             "Normalize Request"
+                                         ],
+                           "description":  "Logs the raw request, loads pipeline settings, puts the title in Title Case and builds the slug"
+                       },
+                       {
+                           "id":  "5b71b18a-0710-4e53-bbed-bcaddabf9a0a",
+                           "name":  "Capture \u0026 GIFs",
+                           "nodeNames":  [
+                                             "Run Capture Toolkit"
+                                         ],
+                           "description":  "Runs the local capture toolkit: guarded browser session, clean-up, screenshots, annotated step GIFs"
+                       },
+                       {
+                           "id":  "7bc59f0d-86f7-4faf-b179-9a9d59a1cd2d",
+                           "name":  "Draft \u0026 check",
+                           "nodeNames":  [
+                                             "Draft Article in House Format",
+                                             "Article Writer Model",
+                                             "House-Format Check",
+                                             "Passes House Format?"
+                                         ],
+                           "description":  "LLM drafts the article in the house format; a rule check gates sections, alt text, anchors and wording"
+                       },
+                       {
+                           "id":  "1aeafd17-04fc-4cd1-9381-f7eeed3a3fb6",
+                           "name":  "Help desk draft \u0026 review",
+                           "nodeNames":  [
+                                             "Create Help Desk Draft",
+                                             "Add to Review Queue",
+                                             "Wait for Editor Approval",
+                                             "Approved?"
+                                         ],
+                           "description":  "Saves a help desk draft, queues it for review and waits for an editor to approve or request changes"
+                       },
+                       {
+                           "id":  "434ca1fd-f1c8-45ca-926a-0e4e7e22a702",
+                           "name":  "Publish \u0026 retire",
+                           "nodeNames":  [
+                                             "Publish Article",
+                                             "Replaces Older Articles?",
+                                             "List Replaced Articles",
+                                             "Unpublish Replaced Article",
+                                             "Collect Unpublished",
+                                             "List Folder Articles"
+                                         ],
+                           "description":  "Publishes the article, unpublishes the articles it replaces and lists the folder for the audit"
+                       },
+                       {
+                           "id":  "f524caa1-5e3b-4dbd-9eff-1c8ad893137c",
+                           "name":  "Link audit \u0026 tracker",
+                           "nodeNames":  [
+                                             "Audit Links",
+                                             "Update Tracker"
+                                         ],
+                           "description":  "Flags links to drafts or retired articles and records the result in the tracker"
+                       }
+                   ],
+    "pinData":  {
+
+                }
+}

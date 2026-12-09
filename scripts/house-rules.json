@@ -1,0 +1,16 @@
+{
+  "_comment": "Product-specific rules for check-articles.ps1. 'in' is 'html' (raw body) or 'text' (tags stripped). Patterns are .NET regular expressions.",
+  "noTroubleshootingPrefix": "why-",
+  "minAltLength": 25,
+  "errors": [
+    { "in": "html", "pattern": "href=\"https?://[^\"]+/a/solutions/", "message": "links to the help desk agent portal (/a/) instead of the public help center" },
+    { "in": "html", "pattern": "(?i)https?://(staging|stage|dev|qa|test)[\\w-]*\\.", "message": "links to a staging or test host" },
+    { "in": "html", "pattern": "\\{\\{\\w+:[\\w-]+\\}\\}", "message": "unresolved {{GROUP:slug}} placeholder (run toolkit/resolve-links.ps1)" }
+  ],
+  "warnings": [
+    { "in": "text", "pattern": "(?i)\\b(he|she|him|his|hers|himself|herself)\\b", "message": "gendered pronoun: refer to example people by name" },
+    { "in": "text", "pattern": "(\\u00A3|\\u20AC|\\bRs\\.?\\s?\\d)", "message": "non-dollar price: show prices in $" },
+    { "in": "text", "pattern": "(?i)\\b(lorem ipsum|asdf|qwerty|test (user|customer|account|business))\\b", "message": "test data left in the text" },
+    { "in": "text", "pattern": "(?i)\\bclick here\\b", "message": "vague link text: name the page instead" }
+  ]
+}

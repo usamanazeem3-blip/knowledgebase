@@ -1,0 +1,18 @@
+[
+  {
+    "out": "../images/01-open-team-settings.gif",
+    "frames": [
+      { "image": "01-home.png", "num": 1, "caption": "Click Settings in the left menu", "boxes": [[16, 350, 228, 46]], "cursor": [110, 372] },
+      { "image": "02-settings.png", "num": 2, "caption": "Open the Team tab", "boxes": [[460, 200, 90, 44]], "cursor": [500, 222] },
+      { "image": "03-team.png", "num": 3, "caption": "Click Invite", "boxes": [[1662, 280, 160, 48]], "cursor": [1740, 304] }
+    ]
+  },
+  {
+    "out": "../images/02-send-an-invite.gif",
+    "frames": [
+      { "image": "04-invite-dialog.png", "num": 1, "caption": "Type the person's work email", "boxes": [[691, 380, 520, 48]], "cursor": [900, 404] },
+      { "image": "04-invite-dialog.png", "num": 2, "caption": "Pick their role", "boxes": [[691, 490, 520, 48]], "cursor": [900, 514] },
+      { "image": "04-invite-dialog.png", "num": 3, "caption": "Click Send invite", "boxes": [[1031, 660, 180, 48]], "cursor": [1120, 684] }
+    ]
+  }
+]

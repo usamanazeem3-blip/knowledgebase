@@ -1,0 +1,63 @@
+name: Help center article check
+
+# Checks article packages against the house format (see WORKFLOW.md, step 5).
+# Pull requests check only the packages they touch, or everything when the checker or its rules change.
+# Pushes to main check everything. It can also be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/body.html'
+      - '**/README.md'
+      - '**/images/**'
+      - 'scripts/**'
+      - '.github/workflows/kb-check.yml'
+  pull_request:
+    paths:
+      - '**/body.html'
+      - '**/README.md'
+      - '**/images/**'
+      - 'scripts/**'
+      - '.github/workflows/kb-check.yml'
+  workflow_dispatch:
+    inputs:
+      strict:
+        description: 'Fail on warnings too'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check article format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed articles (pull request)
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          $files = @(git diff --name-only '${{ github.event.pull_request.base.sha }}' HEAD)
+          if ($files | Where-Object { $_ -like 'scripts/*' -or $_ -like '.github/*' }) {
+            Write-Output 'Checker or workflow changed: checking every article.'
+            ./scripts/check-articles.ps1; exit $LASTEXITCODE
+          }
+          $dirs = $files | ForEach-Object {
+            $d = Split-Path $_ -Parent
+            while ($d -and -not (Test-Path (Join-Path $d 'body.html'))) { $d = Split-Path $d -Parent }
+            $d
+          } | Where-Object { $_ } | Sort-Object -Unique
+          if (-not $dirs) { Write-Output 'No article packages changed.'; exit 0 }
+          Write-Output "Checking: $($dirs -join ', ')"
+          ./scripts/check-articles.ps1 -Path $dirs
+
+      - name: Check all articles
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          if ('${{ inputs.strict }}' -eq 'true') { ./scripts/check-articles.ps1 -Strict } else { ./scripts/check-articles.ps1 }
